@@ -73,8 +73,12 @@ class SocketConnector(Connector, Thread):
         self.__socket_address = self.__config.get('socket', {}).get('address', '127.0.0.1')
         self.__socket_port = self.__config.get('socket', {}).get('port', 50000)
         self.__socket_buff_size = self.__config.get('socket', {}).get('buffer_size', 1024)
+        self.__socket_ipv6 = self.__config.get('socket', {}).get('ipv6', False)
 
-        self.__socket = socket.socket(socket.AF_INET, SOCKET_TYPE[self.__socket_type])
+        if(self.__socket_ipv6):
+            self.__socket = socket.socket(socket.AF_INET6, SOCKET_TYPE[self.__socket_type])
+        else:
+            self.__socket = socket.socket(socket.AF_INET, SOCKET_TYPE[self.__socket_type])
         self.__socket.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
         self.__converting_requests = Queue(-1)
 
